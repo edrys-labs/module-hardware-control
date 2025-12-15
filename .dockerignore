@@ -1,0 +1,36 @@
+# Ignore git files
+.git
+.gitignore
+
+# Ignore documentation
+README.md
+
+# Ignore test files
+test_*
+*_test.*
+
+# Ignore frontend module files
+src/
+
+# Ignore Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ignore logs
+*.log
+logs/
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
