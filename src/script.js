@@ -4,18 +4,9 @@ let isStation = false;
 
 function updateConnectionStatus(isConnected, shouldBroadcast = true) {
   connected = isConnected;
-  const indicator = document.getElementById("status-indicator");
   const statusText = document.getElementById("status-text");
-
-  if (isConnected) {
-    indicator.className = "status-indicator status-connected";
-    statusText.textContent = "Connected";
-    statusText.style.color = "#4CAF50";
-  } else {
-    indicator.className = "status-indicator status-disconnected";
-    statusText.textContent = "Disconnected";
-    statusText.style.color = "#f44336";
-  }
+  statusText.className = `edrys-pill ${isConnected ? "ok" : "error"}`;
+  statusText.textContent = isConnected ? "Connected" : "Disconnected";
   
   // Broadcast status change from station to all users
   if (isStation && shouldBroadcast) {
@@ -91,9 +82,9 @@ function showError(pin, message, type) {
   let errorDiv = document.getElementById(errorId);
   if (errorDiv) {
     errorDiv.textContent = `Error: ${message}`;
-    errorDiv.style.display = "block";
+    errorDiv.hidden = false;
     setTimeout(() => {
-      errorDiv.style.display = "none";
+      errorDiv.hidden = true;
     }, 5000);
   }
 }
@@ -134,27 +125,29 @@ function createButtonComponent(component) {
   return `
           <div class="component-card">
             <h3>
-              <div class="component-icon button-icon">B</div>
+              <div class="component-icon button-icon" aria-hidden="true">B</div>
               ${component.name}
-              <span style="font-size: 0.8rem; color: #999; margin-left: auto;">DIO${component.pin}</span>
+              <span class="component-pin">DIO${component.pin}</span>
             </h3>
-            
-            <button class="btn-hardware btn-press" onclick="pressButton(${component.pin})">
-              <span class="oi" data-glyph="arrow-thick-bottom"></span>
-              Press
-            </button>
-            
-            <button class="btn-hardware btn-release" onclick="releaseButton(${component.pin})">
-              <span class="oi" data-glyph="arrow-thick-top"></span>
-              Release
-            </button>
-            
-            <button class="btn-hardware btn-toggle" onclick="toggleButton(${component.pin})">
-              <span class="oi" data-glyph="media-play"></span>
-              Toggle
-            </button>
 
-            <div id="error-button-${component.pin}" class="error-message" style="display: none;"></div>
+            <div class="button-actions">
+              <button class="primary" onclick="pressButton(${component.pin})">
+                <span class="oi" data-glyph="arrow-thick-bottom" aria-hidden="true"></span>
+                Press
+              </button>
+
+              <button onclick="releaseButton(${component.pin})">
+                <span class="oi" data-glyph="arrow-thick-top" aria-hidden="true"></span>
+                Release
+              </button>
+
+              <button onclick="toggleButton(${component.pin})">
+                <span class="oi" data-glyph="media-play" aria-hidden="true"></span>
+                Toggle
+              </button>
+            </div>
+
+            <div id="error-button-${component.pin}" class="error-message" hidden></div>
           </div>
         `;
 }
@@ -164,11 +157,9 @@ function createPotentiometerComponent(component) {
   return `
           <div class="component-card">
             <h3>
-              <div class="component-icon pot-icon">P</div>
+              <div class="component-icon pot-icon" aria-hidden="true">P</div>
               ${component.name}
-              <span style="font-size: 0.8rem; color: #999; margin-left: auto;">W${
-                component.channel + 1
-              }</span>
+              <span class="component-pin">W${component.channel + 1}</span>
             </h3>
             
             <div class="slider-container">
@@ -180,6 +171,7 @@ function createPotentiometerComponent(component) {
                 value="0"
                 oninput="updatePotentiometer(${component.channel}, this.value)"
                 class="voltage-slider"
+                aria-label="${component.name}"
               />
               
               <div class="voltage-display">
@@ -209,7 +201,7 @@ function createPotentiometerComponent(component) {
 
             <div id="error-potentiometer-${
               component.channel
-            }" class="error-message" style="display: none;"></div>
+            }" class="error-message" hidden></div>
           </div>
         `;
 }
@@ -233,12 +225,10 @@ function parseAndRenderComponents(configString) {
       });
 
     container.innerHTML = html;
-    document.getElementById("config-error").style.display = html
-      ? "none"
-      : "block";
+    document.getElementById("config-error").hidden = !!html;
   } catch (error) {
     console.error("Error parsing components:", error);
-    document.getElementById("config-error").style.display = "block";
+    document.getElementById("config-error").hidden = false;
   }
 }
 
@@ -259,7 +249,7 @@ Edrys.onReady(() => {
 
   if (isStation && serverUrl) {
     document.getElementById("server-url").textContent = serverUrl;
-    document.getElementById("server-info").style.display = "inline";
+    document.getElementById("server-info").hidden = false;
     
     testConnection();
   } else {

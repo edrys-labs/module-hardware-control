@@ -2,6 +2,8 @@
 
 An Edrys module that enables remote control of microcontrollers and development boards through a [Digilent Analog Discovery 2 (AD2)](https://digilent.com/shop/analog-discovery-2-100ms-s-usb-oscilloscope-logic-analyzer-and-variable-power-supply/?srsltid=AfmBOorNTZL_qh_b6hC9veZxAKa6oG1f-msogz7FczE5XRUoBdVwwD9W). Students can interact with hardware remotely by controlling buttons and potentiometers through a web interface, while the station with the physical hardware executes the commands.
 
+![The station's view: connected to the AD2 server, a button and a potentiometer at 50%](screenshot.png)
+
 To add the module to your Edrys class, import the following URL:
 
 ```
@@ -24,6 +26,8 @@ The system consists of three main components:
 3. Only the station executes hardware commands by calling the backend server
 4. The AD2 controls the connected hardware (digital I/O for buttons, analog output for potentiometers)
 5. UI state is synchronized across all users in real-time
+
+The module follows the classroom's light or dark theme (the operating system's when opened on its own).
 
 ## Features
 

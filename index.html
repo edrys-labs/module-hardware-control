@@ -31,31 +31,36 @@
     <script src="https://edrys-labs.github.io/module/edrys.js"></script>
     
     <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-
-    <link
       rel="stylesheet"
       href="https://edrys-labs.github.io/module/vendor/water.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://edrys-labs.github.io/module/edrys-module.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://edrys-labs.github.io/module/vendor/open-iconic/css/open-iconic.min.css"
     />
 
     <link rel="stylesheet" href="./src/style.css" />
   </head>
 
   <body>
-    <div class="status-bar">
-      <span id="status-indicator" class="status-indicator status-disconnected"></span>
-      <span id="status-text" style="color: #f44336;">Disconnected</span>
-      <span id="server-info" style="display: none;"><strong>Server:</strong> <span id="server-url"></span></span>
-    </div>
+    <header class="edrys-toolbar">
+      <span id="status-text" class="edrys-pill error" role="status">Disconnected</span>
+      <span class="edrys-spacer"></span>
+      <span id="server-info" hidden>Server <code id="server-url"></code></span>
+    </header>
 
-    <div id="config-error" class="error-message" style="display: none;">
-      <strong>⚠ Configuration Required</strong><br>
-      Please configure the module with serverUrl and components.
-    </div>
+    <main>
+      <div id="config-error" class="note" hidden>
+        <strong>Configuration required</strong><br />
+        Set serverUrl and components in this module's station settings.
+      </div>
 
-    <div id="controls-container" class="control-container"></div>
+      <div id="controls-container" class="control-container"></div>
+    </main>
 
     <script src="./src/script.js"></script>
   </body>
