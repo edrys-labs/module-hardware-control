@@ -2,11 +2,16 @@ let serverUrl = "";
 let connected = false;
 let isStation = false;
 
+function translate() {
+  translatePage();
+  document.getElementById("status-text").textContent = t(connected ? "connected" : "disconnected");
+}
+
 function updateConnectionStatus(isConnected, shouldBroadcast = true) {
   connected = isConnected;
   const statusText = document.getElementById("status-text");
   statusText.className = `edrys-pill ${isConnected ? "ok" : "error"}`;
-  statusText.textContent = isConnected ? "Connected" : "Disconnected";
+  statusText.textContent = t(isConnected ? "connected" : "disconnected");
   
   // Broadcast status change from station to all users
   if (isStation && shouldBroadcast) {
@@ -81,7 +86,7 @@ function showError(pin, message, type) {
   const errorId = `error-${type}-${pin}`;
   let errorDiv = document.getElementById(errorId);
   if (errorDiv) {
-    errorDiv.textContent = `Error: ${message}`;
+    errorDiv.textContent = t("error").replace("{0}", message);
     errorDiv.hidden = false;
     setTimeout(() => {
       errorDiv.hidden = true;
@@ -133,17 +138,17 @@ function createButtonComponent(component) {
             <div class="button-actions">
               <button class="primary" onclick="pressButton(${component.pin})">
                 <span class="oi" data-glyph="arrow-thick-bottom" aria-hidden="true"></span>
-                Press
+                <span data-i18n="press">${t("press")}</span>
               </button>
 
               <button onclick="releaseButton(${component.pin})">
                 <span class="oi" data-glyph="arrow-thick-top" aria-hidden="true"></span>
-                Release
+                <span data-i18n="release">${t("release")}</span>
               </button>
 
               <button onclick="toggleButton(${component.pin})">
                 <span class="oi" data-glyph="media-play" aria-hidden="true"></span>
-                Toggle
+                <span data-i18n="toggle">${t("toggle")}</span>
               </button>
             </div>
 
@@ -244,6 +249,8 @@ async function testConnection() {
 }
 
 Edrys.onReady(() => {
+  translate();
+  Edrys.onLanguage?.(translate);
   serverUrl = Edrys.module?.stationConfig?.serverUrl || "";
   isStation = Edrys.role === "station";
 

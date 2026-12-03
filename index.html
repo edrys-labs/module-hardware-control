@@ -9,6 +9,10 @@
       name="description"
       content="Hardware control module for Digilent Analog Discovery 2. Allows remote control of buttons, potentiometers, and other hardware components."
     />
+    <meta name="description" lang="de" content="Hardware-Steuermodul für den Digilent Analog Discovery 2. Ermöglicht die Fernsteuerung von Tastern, Potentiometern und anderen Hardware-Bauteilen." />
+    <meta name="description" lang="uk" content="Модуль керування обладнанням для Digilent Analog Discovery 2. Дає змогу віддалено керувати кнопками, потенціометрами та іншими апаратними компонентами." />
+    <meta name="description" lang="ar" content="وحدة التحكم بالعتاد لجهاز Digilent Analog Discovery 2. تتيح التحكم عن بُعد بالأزرار ومقاييس الجهد وغيرها من مكونات العتاد." />
+    <meta name="description" lang="es" content="Módulo de control de hardware para Digilent Analog Discovery 2. Permite controlar a distancia botones, potenciómetros y otros componentes de hardware." />
     <meta name="show-in" content="station" />
     <meta 
       name="module-config" 
@@ -16,11 +20,25 @@
         'stationConfig': {
           'serverUrl': {
             'type': 'string',
-            'hint': 'Local server URL (e.g., http://localhost:5005)'
+            'label': { 'en': 'Server URL', 'de': 'Server-URL', 'uk': 'URL сервера', 'ar': 'عنوان الخادم', 'es': 'URL del servidor' },
+            'hint': {
+              'en': 'Local server URL (e.g., http://localhost:5005)',
+              'de': 'URL des lokalen Servers (z. B. http://localhost:5005)',
+              'uk': 'URL локального сервера (напр., http://localhost:5005)',
+              'ar': 'عنوان الخادم المحلي (مثلًا http://localhost:5005)',
+              'es': 'URL del servidor local (p. ej., http://localhost:5005)'
+            }
           },
           'components': {
             'type': 'text-area',
-            'hint': 'JSON array of components: [{type: button, name: Button1, pin: 4}, {type: potentiometer, name: Pot1, channel: 0}]'
+            'label': { 'en': 'Components', 'de': 'Bauteile', 'uk': 'Компоненти', 'ar': 'المكونات', 'es': 'Componentes' },
+            'hint': {
+              'en': 'JSON array of components: [{type: button, name: Button1, pin: 4}, {type: potentiometer, name: Pot1, channel: 0}]',
+              'de': 'JSON-Array der Bauteile: [{type: button, name: Button1, pin: 4}, {type: potentiometer, name: Pot1, channel: 0}]',
+              'uk': 'JSON-масив компонентів: [{type: button, name: Button1, pin: 4}, {type: potentiometer, name: Pot1, channel: 0}]',
+              'ar': 'مصفوفة JSON بالمكونات: [{type: button, name: Button1, pin: 4}, {type: potentiometer, name: Pot1, channel: 0}]',
+              'es': 'Array JSON de componentes: [{type: button, name: Button1, pin: 4}, {type: potentiometer, name: Pot1, channel: 0}]'
+            }
           }
         }
       }" 
@@ -50,18 +68,19 @@
     <header class="edrys-toolbar">
       <span id="status-text" class="edrys-pill error" role="status">Disconnected</span>
       <span class="edrys-spacer"></span>
-      <span id="server-info" hidden>Server <code id="server-url"></code></span>
+      <span id="server-info" hidden><span data-i18n="server">Server</span> <code id="server-url"></code></span>
     </header>
 
     <main>
       <div id="config-error" class="note" hidden>
-        <strong>Configuration required</strong><br />
-        Set serverUrl and components in this module's station settings.
+        <strong data-i18n="configRequired">Configuration required</strong><br />
+        <span data-i18n="configHint">Set serverUrl and components in this module's station settings.</span>
       </div>
 
       <div id="controls-container" class="control-container"></div>
     </main>
 
+    <script src="./src/i18n.js"></script>
     <script src="./src/script.js"></script>
   </body>
 </html>
