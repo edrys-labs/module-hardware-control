@@ -10,7 +10,7 @@ const TEXTS = {
     press: "Press",
     release: "Release",
     toggle: "Toggle",
-    error: "Error: {0}",
+    error: "Error: {error}",
   },
   de: {
     connected: "Verbunden",
@@ -21,7 +21,7 @@ const TEXTS = {
     press: "Drücken",
     release: "Loslassen",
     toggle: "Umschalten",
-    error: "Fehler: {0}",
+    error: "Fehler: {error}",
   },
   uk: {
     connected: "Підключено",
@@ -32,7 +32,7 @@ const TEXTS = {
     press: "Натиснути",
     release: "Відпустити",
     toggle: "Перемкнути",
-    error: "Помилка: {0}",
+    error: "Помилка: {error}",
   },
   ar: {
     connected: "متصل",
@@ -43,7 +43,7 @@ const TEXTS = {
     press: "ضغط",
     release: "تحرير",
     toggle: "تبديل",
-    error: "خطأ: {0}",
+    error: "خطأ: {error}",
   },
   es: {
     connected: "Conectado",
@@ -54,7 +54,7 @@ const TEXTS = {
     press: "Pulsar",
     release: "Soltar",
     toggle: "Alternar",
-    error: "Error: {0}",
+    error: "Error: {error}",
   },
 };
 
@@ -65,9 +65,9 @@ for (const [lang, texts] of Object.entries(TEXTS)) {
   );
 }
 
-function t(key) {
+function t(key, vars = {}) {
   const texts = TEXTS[(Edrys.language || "en").split("-")[0]] || TEXTS.en;
-  return texts[key] || TEXTS.en[key];
+  return (texts[key] || TEXTS.en[key] || key).replace(/\{(\w+)\}/g, (all, name) => vars[name] ?? all);
 }
 
 function translatePage() {

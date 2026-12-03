@@ -86,7 +86,7 @@ function showError(pin, message, type) {
   const errorId = `error-${type}-${pin}`;
   let errorDiv = document.getElementById(errorId);
   if (errorDiv) {
-    errorDiv.textContent = t("error").replace("{0}", message);
+    errorDiv.textContent = t("error", { error: message });
     errorDiv.hidden = false;
     setTimeout(() => {
       errorDiv.hidden = true;
