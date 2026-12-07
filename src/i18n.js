@@ -11,6 +11,7 @@ const TEXTS = {
     release: "Release",
     toggle: "Toggle",
     error: "Error: {error}",
+    notAllowed: "You may not control this hardware. Your teacher can allow it in the module's station settings.",
   },
   de: {
     connected: "Verbunden",
@@ -22,6 +23,7 @@ const TEXTS = {
     release: "Loslassen",
     toggle: "Umschalten",
     error: "Fehler: {error}",
+    notAllowed: "Du darfst diese Hardware nicht steuern. Deine Lehrkraft kann das in den Stationseinstellungen des Moduls erlauben.",
   },
   uk: {
     connected: "Підключено",
@@ -33,6 +35,7 @@ const TEXTS = {
     release: "Відпустити",
     toggle: "Перемкнути",
     error: "Помилка: {error}",
+    notAllowed: "Вам не дозволено керувати цим обладнанням. Викладач може дозволити це в налаштуваннях станції модуля.",
   },
   ar: {
     connected: "متصل",
@@ -44,6 +47,7 @@ const TEXTS = {
     release: "تحرير",
     toggle: "تبديل",
     error: "خطأ: {error}",
+    notAllowed: "غير مسموح لك بالتحكم في هذا العتاد. يمكن لمعلمك السماح بذلك في إعدادات المحطة للوحدة.",
   },
   es: {
     connected: "Conectado",
@@ -55,6 +59,7 @@ const TEXTS = {
     release: "Soltar",
     toggle: "Alternar",
     error: "Error: {error}",
+    notAllowed: "No puedes controlar este hardware. Tu docente puede permitirlo en los ajustes de estación del módulo.",
   },
 };
 

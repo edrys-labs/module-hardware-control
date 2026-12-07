@@ -60,6 +60,7 @@ docker run -it -p 5005:5005 --device=/dev/bus/usb:/dev/bus/usb edryslabs/module-
 2. In the station configuration, set:
    - **serverUrl**: The URL of your backend server (e.g., `http://localhost:5005`)
    - **components**: Array of hardware components to control
+   - **enable** ("Allowed to control"): who may press buttons and move potentiometers, `{"student": true, "teacher": true}` by default; the station itself always may. The station checks the sender's role, which edrys-Lite signs, and blocked users see a short notice
 
 Example configuration:
 

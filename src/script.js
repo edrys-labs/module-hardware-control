@@ -19,6 +19,30 @@ function updateConnectionStatus(isConnected, shouldBroadcast = true) {
   }
 }
 
+// The sender's role as edrys-Lite verified it from the class, never from the message
+function senderRole(from) {
+  return Edrys.liveClass?.users?.[from]?.role;
+}
+
+// Station: may `from` use the hardware? The station itself always may;
+// students and teachers unless unticked (unset = both, as before the setting)
+function mayControl(from) {
+  const role = senderRole(from);
+  if (role === "station") return true;
+  const enable = Edrys.module?.stationConfig?.enable;
+  return (role === "student" || role === "teacher") && !(enable && enable[role] === false);
+}
+
+// Station: tell a blocked sender, at most every 5 s, not on every slider step;
+// the sender shows the text in its own language
+const deniedAt = new Map();
+function deny(from, action) {
+  console.warn(`hardware-control: ignored ${action} from a ${senderRole(from) || "unknown peer"}; see Allowed to control in the station settings`);
+  if (Date.now() - (deniedAt.get(from) || 0) < 5000) return;
+  deniedAt.set(from, Date.now());
+  Edrys.sendMessage("hardware-denied", {}, from);
+}
+
 // Execute hardware command (only on station)
 async function executeHardwareCommand(action, pin) {
   if (!serverUrl || !isStation) return;
@@ -271,6 +295,11 @@ Edrys.onMessage(({ from, subject, body }) => {
   if (subject === "hardware-action") {
     const { action, pin, channel, percent, voltage } = body;
 
+    if (isStation && !mayControl(from)) {
+      deny(from, action);
+      return;
+    }
+
     if (isStation) {
       if (action === "button-press") {
         executeHardwareCommand("press", pin);
@@ -291,6 +320,12 @@ Edrys.onMessage(({ from, subject, body }) => {
         valueDisplay.textContent = `${percent}% (${voltage}V)`;
       }
     }
+  } else if (subject === "hardware-denied" && senderRole(from) === "station") {
+    const note = document.getElementById("denied");
+    note.textContent = t("notAllowed");
+    note.hidden = false;
+    clearTimeout(note.hideTimer);
+    note.hideTimer = setTimeout(() => (note.hidden = true), 5000);
   } else if (subject === "server-connection-status") {
     updateConnectionStatus(body.connected, false);
   } else if (subject === "request-connection-status") {

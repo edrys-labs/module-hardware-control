@@ -39,6 +39,19 @@
               'ar': 'مصفوفة JSON بالمكونات: [{type: button, name: Button1, pin: 4}, {type: potentiometer, name: Pot1, channel: 0}]',
               'es': 'Array JSON de componentes: [{type: button, name: Button1, pin: 4}, {type: potentiometer, name: Pot1, channel: 0}]'
             }
+          },
+          'enable': {
+            'type': 'checkboxes',
+            'options': ['student', 'teacher'],
+            'default': { 'student': true, 'teacher': true },
+            'label': { 'en': 'Allowed to control', 'de': 'Steuern erlaubt', 'uk': 'Дозволено керувати', 'ar': 'مسموح بالتحكم', 'es': 'Pueden controlar' },
+            'hint': {
+              'en': 'Who may press buttons and move potentiometers (the station itself always may)',
+              'de': 'Wer Taster drücken und Potentiometer bewegen darf (die Station selbst darf das immer)',
+              'uk': 'Хто може натискати кнопки й рухати потенціометри (сама станція може завжди)',
+              'ar': 'من يُسمح له بضغط الأزرار وتحريك مقاييس الجهد (المحطة نفسها مسموح لها دائمًا)',
+              'es': 'Quién puede pulsar botones y mover potenciómetros (la estación siempre puede)'
+            }
           }
         }
       }" 
@@ -76,6 +89,8 @@
         <strong data-i18n="configRequired">Configuration required</strong><br />
         <span data-i18n="configHint">Set serverUrl and components in this module's station settings.</span>
       </div>
+
+      <div id="denied" class="note" role="status" hidden></div>
 
       <div id="controls-container" class="control-container"></div>
     </main>
